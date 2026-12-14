@@ -1,0 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+:root{--bg:#f2f4f7;--ink:#14202e;--muted:#5d6b7c;--line:#d9dee6;--brand:#1f5c4a;--paper:#fff;
+--done:#1a7f4b;--done-bg:#e3f4ea;--prog:#94610a;--prog-bg:#fcf0d4;--todo:#a23b32;--todo-bg:#fbe5e2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px;padding:8px 14px;background:var(--brand);color:#fff}
+button.small{padding:4px 10px;font-size:13px}
+button.reject{background:var(--todo)}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h2{font-size:18px;font-weight:600;margin:0 0 12px}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px 24px;background:var(--brand);color:#fff}
+.top h1{font-size:18px;font-weight:600;margin:0 auto 0 0}
+.top nav{display:flex;gap:4px}
+.top button{background:transparent}
+.top button.on{background:rgba(255,255,255,.2)}
+.top .ghost{border:1px solid rgba(255,255,255,.5)}
+main{max-width:1100px;margin:24px auto;padding:0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card b{display:block;font-size:28px;font-weight:600}
+.card span{color:var(--muted);font-size:13px}
+.filters,.form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--muted);font-size:13px;background:#f8fafb}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.badge.completed{background:var(--done-bg);color:var(--done)}
+.badge.in_progress{background:var(--prog-bg);color:var(--prog)}
+.badge.not_started{background:var(--todo-bg);color:var(--todo)}
+.bar{height:8px;background:#e6eaef;border-radius:4px;min-width:90px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+.muted{color:var(--muted);font-size:13px}
+.late{color:var(--todo);font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:20px}
+.panel h2{font-size:16px}
+.note{color:var(--done);font-size:14px}
+.note.bad{color:var(--todo)}
+.stack{display:grid;gap:12px}
+.act{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px}
+.act h3{margin:0 0 2px;font-size:16px}
+.act .side{display:grid;gap:8px;justify-items:start}
+.login{max-width:360px;margin:8vh auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px}
+.login h1{margin:0 0 16px;font-size:20px}
+.login form{display:grid;gap:12px}
+.teacher-user{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+#who{
+    color:#ffffff;
+    font-size:15px;
+    font-weight:600;
+}
+/* =====================================
+   FACULTY DASHBOARD - VISIBILITY FIX
+===================================== */
+
+/* Student and progress tables */
+.wrap {
+    background: #ffffff !important;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff !important;
+}
+
+.wrap table thead th {
+    background: #e8eef7 !important;
+    color: #102744 !important;
+    font-weight: 700 !important;
+    padding: 15px !important;
+    text-align: left;
+}
+
+.wrap table tbody tr {
+    background: #ffffff !important;
+}
+
+.wrap table tbody tr:nth-child(even) {
+    background: #f5f8fc !important;
+}
+
+.wrap table tbody td {
+    color: #17243a !important;
+    background: transparent !important;
+    padding: 15px !important;
+    border-bottom: 1px solid #dce3ec !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Student names */
+.wrap table tbody td:first-child {
+    color: #081a32 !important;
+    font-weight: 700 !important;
+}
+
+/* Progress text */
+.wrap table tbody td .progress,
+.wrap table tbody td span,
+.wrap table tbody td strong {
+    color: #17243a !important;
+}
+
+/* Progress cards */
+#learningTable,
+#learningTable p,
+#learningTable h3,
+#learningTable b {
+    color: #17243a !important;
+}
+
+#learningTable > div {
+    background: #ffffff !important;
+    color: #17243a !important;
+    border: 1px solid #dce3ec !important;
+}
+
+/* General muted text */
+.muted {
+    color: #64748b !important;
+}
+
+/* Make student and progress sections visible */
+#students,
+#dash,
+#learning {
+    color: #17243a;
+}
+/* FORCE DARK TEXT IN LEARNING ANALYTICS */
+#learning h2,
+#learning h3,
+#learning label,
+#learning p,
+#learning b,
+#learning strong,
+#learning span,
+#learningTable,
+#learningTable * {
+    color: #17243a !important;
+    opacity: 1 !important;
+}
+
+#learning .panel,
+#learningTable > div {
+    background: #ffffff !important;
+}
+
+#learningTable .progress-bar {
+    background: #e5e7eb !important;
+}

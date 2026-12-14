@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APS College of Engineering | Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #081a32;
+    --navy2: #12385e;
+    --gold: #d8ad50;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+/* BACKGROUND */
+.login-page {
+    background:
+        linear-gradient(90deg, rgba(5,17,34,.55), rgba(5,17,34,.35)),
+        url("/static/images/college1.jpg") center/cover no-repeat fixed;
+}
+
+/* MAIN CONTAINER */
+.login-shell {
+    width: min(1100px, 94%);
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: transparent;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* LEFT SIDE */
+.login-visual {
+    padding: 45px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+        linear-gradient(145deg, rgba(8,26,50,.94), rgba(18,56,94,.82));
+}
+
+/* COLLEGE BRANDING */
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* BOTH LOGOS SAME SIZE */
+.login-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* COLLEGE LOGO */
+.college-logo {
+    object-fit: contain !important;
+}
+
+/* FOUNDER PHOTO */
+.founder-photo {
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 5px;
+}
+
+.login-brand span {
+    line-height: 1.5;
+}
+
+/* MAIN TEXT */
+.login-copy {
+    max-width: 500px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.login-copy h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.12;
+    margin-bottom: 24px;
+}
+
+.login-copy h1 em {
+    color: var(--gold);
+    font-style: normal;
+}
+
+.login-copy > p:last-child {
+    color: #d2deeb;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 390px;
+}
+
+.login-accreditation {
+    color: #c2d0df;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* RIGHT SIDE */
+.login-card {
+    padding: 55px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: rgba(255,255,255,0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border-left: 1px solid rgba(255,255,255,0.5);
+}
+
+.login-card-mark {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 55px;
+}
+
+.login-card-mark span {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-left: 5px;
+}
+
+.login-card .eyebrow {
+    margin-bottom: 12px;
+}
+
+.login-card h2 {
+    color: var(--navy);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.muted {
+    color: #526176;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* FORM */
+.login-card label {
+    display: block;
+    color: #25364b;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 18px 0 9px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    background: rgba(248,250,252,0.9);
+    color: var(--navy);
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+.login-card input:focus {
+    border-color: var(--gold);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(216,173,80,.15);
+}
+
+/* MESSAGE */
+.note {
+    min-height: 20px;
+    margin: 13px 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.note.bad {
+    color: #c62828;
+}
+
+/* BUTTON */
+.login-submit {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 9px;
+    background: var(--navy);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.login-submit span {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.login-submit:hover {
+    background: var(--navy2);
+    transform: translateY(-2px);
+}
+
+.login-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* LINKS */
+.login-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.login-links a {
+    color: #315b85;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-links a:hover {
+    color: #b58b35;
+    text-decoration: underline;
+}
+
+.login-foot {
+    color: #64748b;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 45px;
+}
+
+/* TABLET AND MOBILE */
+@media(max-width: 800px) {
+    body {
+        padding: 15px;
+    }
+
+    .login-shell {
+        width: 100%;
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .login-visual {
+        min-height: 420px;
+        padding: 30px;
+    }
+
+    .login-brand {
+        gap: 9px;
+        font-size: 12px;
+    }
+
+    .login-brand img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .login-copy {
+        margin-top: 45px;
+    }
+
+    .login-copy h1 {
+        font-size: 36px;
+    }
+
+    .login-accreditation {
+        margin-top: 35px;
+    }
+
+    .login-card {
+        padding: 40px 30px;
+        background: rgba(255,255,255,0.62);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .login-card-mark {
+        margin-bottom: 35px;
+    }
+}
+
+@media(max-width: 400px) {
+    .login-brand {
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .login-brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .login-links {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body class="login-page">
+
+<div class="login-shell">
+
+    <section class="login-visual">
+
+        <!-- COLLEGE LOGO + FOUNDER PHOTO -->
+        <div class="login-brand">
+
+            <img
+                src="/static/images/logo.png"
+                alt="APS College Logo"
+                class="college-logo"
+            >
+
+            <span>APS COLLEGE OF ENGINEERING</span>
+
+            <img
+                src="/static/images/principal.png"
+                alt="Founder Prof. N. Ananthachar"
+                class="founder-photo"
+            >
+
+        </div>
+
+        <div class="login-copy">
+            <p class="eyebrow">LEARN · GROW · ACHIEVE</p>
+
+            <h1>
+                Building the<br>
+                <em>next generation</em><br>
+                of engineers.
+            </h1>
+
+            <p>
+                One campus. Many possibilities.
+                Your academic journey, connected.
+            </p>
+        </div>
+
+        <p class="login-accreditation">
+            VTU · AICTE · NAAC · BENGALURU
+        </p>
+
+    </section>
+
+    <!-- LOGIN PANEL -->
+    <section class="login-card">
+
+        <div class="login-card-mark">
+            APS <span>PORTAL</span>
+        </div>
+
+        <p class="eyebrow">WELCOME BACK</p>
+
+        <h2>Sign in to continue</h2>
+
+        <p class="muted">
+            Use your college account to access your dashboard.
+        </p>
+
+        <form id="f">
+
+            <label for="email">College email</label>
+
+            <input
+                id="email"
+                type="email"
+                placeholder="Enter your email address"
+                autocomplete="username"
+                required
+            >
+
+            <label for="pw">Password</label>
+
+            <input
+                id="pw"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <p id="msg" class="note" role="status"></p>
+
+            <button type="submit" class="login-submit">
+                Sign in <span>→</span>
+            </button>
+
+        </form>
+
+        <div class="login-links">
+            <a href="/static/activate.html">Activate account</a>
+            <a href="/static/signup.html">Create account</a>
+        </div>
+
+        <p class="login-foot">
+            Secure access · APS College of Engineering
+        </p>
+
+    </section>
+
+</div>
+
+<script src="/static/tracker.js"></script>
+
+<script>
+const form = document.getElementById('f');
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const msg = document.getElementById('msg');
+    const button = form.querySelector('button[type="submit"]');
+
+    msg.textContent = 'Signing in…';
+    msg.className = 'note';
+    button.disabled = true;
+
+    try {
+        const body = new URLSearchParams({
+            username: document.getElementById('email').value.trim(),
+            password: document.getElementById('pw').value
+        });
+
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === 'string'
+                    ? data.detail
+                    : 'Unable to sign in. Check your details.'
+            );
+        }
+
+        localStorage.setItem('token', data.access_token || data.token);
+        localStorage.setItem('role', data.role);
+        localStorage.setItem('name', data.name || '');
+
+        location.href = data.role === 'teacher'
+            ? '/static/teacher.html'
+            : '/static/student.html';
+
+    } catch (error) {
+        msg.textContent = error.message;
+        msg.className = 'note bad';
+
+    } finally {
+        button.disabled = false;
+    }
+});
+</script>
+
+</body>
+</html>

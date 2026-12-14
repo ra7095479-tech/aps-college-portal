@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import students</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top">
+  <h1>Import students</h1>
+  <a href="/static/teacher.html" style="color:#fff">Back to dashboard</a>
+</header>
+<main>
+  <div class="panel">
+    <h2>Import students from Excel or CSV</h2>
+    <p class="muted">The first row must be headings: USN, name, email, branch. Students then set their own password using Set password on the login page, with their email and USN.</p>
+    <div class="form">
+      <input type="file" id="file" accept=".xlsx,.csv">
+      <button id="go">Import students</button>
+      <span id="msg" class="note"></span>
+    </div>
+    <div id="out"></div>
+  </div>
+</main>
+<script src="/static/tracker.js"></script>
+<script>
+guard("teacher");
+$("go").onclick = async () => {
+  const f = $("file").files[0];
+  if (!f) return note($("msg"), "Choose a file first.", true);
+  const fd = new FormData();
+  fd.append("file", f);
+  try {
+    const r = await api("/students/import", {method: "POST", body: fd});
+    note($("msg"), `Added ${r.created.length}, updated ${r.updated.length}, skipped ${r.skipped.length}.`);
+    $("out").innerHTML =
+      (r.created.length ? `<p class="muted">Added:</p>` + r.created.map(s => `<div>${esc(s.name)}, ${esc(s.usn)}, ${esc(s.email)}</div>`).join("") : "") +
+      (r.updated.length ? `<p class="muted">USN added to existing students:</p>` + r.updated.map(s => `<div>${esc(s)}</div>`).join("") : "") +
+      r.skipped.map(s => `<p class="late">${esc(s)}</p>`).join("");
+  } catch (err) { note($("msg"), err.message, true); }
+};
+</script>
+</body></html>
