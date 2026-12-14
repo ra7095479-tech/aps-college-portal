@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set password</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="login">
+  <h1>Set your password</h1>
+  <p class="muted">Use the email and USN from your college record. This also works if you forgot your password.</p>
+  <form id="f">
+    <input id="email" type="email" placeholder="College email" required autofocus>
+    <input id="usn" placeholder="USN, for example 1ENGCY010" required>
+    <input id="pw" type="password" placeholder="New password (at least 8 characters)" required>
+    <input id="pw2" type="password" placeholder="Type the password again" required>
+    <button>Set password and log in</button>
+    <span id="msg" class="note"></span>
+    <span class="muted"><a href="/static/login.html">Back to log in</a></span>
+  </form>
+</div>
+<script src="/static/tracker.js"></script>
+<script>
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  if ($("pw").value !== $("pw2").value) return note($("msg"), "The two passwords do not match.", true);
+  const res = await fetch("/activate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({email: $("email").value, usn: $("usn").value, password: $("pw").value})
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return note($("msg"), typeof data.detail === "string" ? data.detail : "Check the details and try again.", true);
+  localStorage.setItem("token", data.access_token);
+  localStorage.setItem("role", data.role);
+  localStorage.setItem("name", data.name);
+  location.href = "/static/student.html";
+};
+</script>
+</body></html>

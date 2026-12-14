@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APS College of Engineering | Student Portal</title>
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --navy:#09213d;
+  --navy2:#12385e;
+  --gold:#c49a45;
+  --bg:#f3f6fa;
+  --ink:#172b42;
+  --muted:#718096;
+  --line:#e1e7ef;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+.college-header{
+  background:linear-gradient(110deg,var(--navy),var(--navy2));
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  box-shadow:0 4px 18px #09213d22;
+}
+
+.college-brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.college-brand img{
+  width:65px;
+  height:65px;
+  object-fit:contain;
+  background:white;
+  border-radius:10px;
+  padding:4px;
+}
+
+.college-brand h1,
+.college-brand h2{
+  color:white;
+  margin:0;
+  font-size:22px;
+}
+
+.college-brand p{
+  color:#dce6f2;
+  margin:5px 0 0;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  color:white;
+}
+
+.header-right button,
+.portal-button{
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  border-radius:8px;
+  padding:11px 18px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.header-right button:hover{
+  background:#e0bd78;
+}
+
+.college-hero{
+  position:relative;
+  background:
+    linear-gradient(
+      rgba(9,33,61,0.40),
+      rgba(9,33,61,0.40)
+    ),
+    url('/static/images/college2.jpg') center center/cover no-repeat;
+  min-height:380px;
+  display:flex;
+  align-items:center;
+  padding:50px 7%;
+  color:white;
+  overflow:hidden;
+}
+
+.college-hero-content{
+  position:relative;
+  z-index:2;
+  max-width:650px;
+}
+
+.college-hero h1,
+.college-hero h2{
+  color:white;
+  font-size:clamp(28px,4vw,44px);
+  margin:12px 0;
+}
+
+.college-hero p{
+  line-height:1.8;
+  color:#f0f4f8;
+  font-size:16px;
+}
+
+.eyebrow{
+  color:#e5c47d;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+.college-hero-image{
+  display:none;
+}
+
+main{
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+.dashboard-heading{
+  color:var(--navy);
+  margin:28px 0 15px;
+}
+
+.principal-section{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  background:white;
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:0 5px 20px #10243a0a;
+  margin:25px 0;
+}
+
+.principal-section img{
+  width:125px;
+  height:125px;
+  object-fit:cover;
+  border-radius:12px;
+  border:3px solid var(--gold);
+}
+
+.principal-section h3{
+  color:var(--navy);
+  margin-top:0;
+}
+
+.principal-section p{
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.course-card,
+.video-card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  margin:15px 0;
+  box-shadow:0 5px 18px #10243a0a;
+}
+
+.course-card h3,
+.video-card h3{
+  color:var(--navy);
+}
+
+.portal-button{
+  background:var(--navy2);
+  color:white;
+  margin:5px;
+}
+
+.portal-button:hover{
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.video-player{
+  width:100%;
+  max-height:520px;
+  background:#071526;
+  border-radius:12px;
+}
+
+#youtubePlayer{
+  width:100%;
+  min-height:300px;
+  border:0;
+  border-radius:12px;
+}
+
+.progress-track{
+  height:9px;
+  background:#e8edf3;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  background:var(--gold);
+  border-radius:20px;
+  transition:width .3s;
+}
+
+.completed-text{
+  color:#23764c;
+  font-weight:700;
+}
+
+.video-controls{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin:12px 0;
+}
+
+.custom-player-button{
+  background:var(--navy2);
+  color:white;
+  border:0;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.developer-footer{
+  text-align:center;
+  padding:25px;
+  background:var(--navy);
+  color:white;
+  margin-top:45px;
+}
+
+.developer-footer h3{
+  color:white;
+}
+
+.developer-names{
+  color:#e5c47d;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.loading-text{
+  color:var(--muted);
+}
+
+.portal-hidden{
+  display:none!important;
+}
+
+#msg{
+  padding:12px;
+  border-radius:8px;
+}
+
+@media(max-width:700px){
+  .college-header{
+    flex-wrap:wrap;
+    padding:14px;
+  }
+
+  .college-brand h1{
+    font-size:18px;
+  }
+
+  .college-brand img{
+    width:55px;
+    height:55px;
+  }
+
+  .header-right{
+    width:100%;
+    justify-content:space-between;
+  }
+
+  .college-hero{
+    padding:35px 20px;
+    min-height:300px;
+  }
+
+  .principal-section{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .principal-section img{
+    width:100px;
+    height:100px;
+  }
+
+  main{
+    padding:0 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="college-header">
+  <div class="college-brand">
+    <img src="/static/images/logo.png" alt="APS College Logo">
+    <div>
+      <h1>APS College of Engineering</h1>
+      <p>VTU • AICTE • NAAC • Bengaluru</p>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <span id="who"></span>
+    <button onclick="logout()">Log out</button>
+  </div>
+</header>
+
+<section class="college-hero">
+  <div class="college-hero-content">
+    <div class="eyebrow">LEARN • GROW • ACHIEVE</div>
+    <h2>Engineering for the Next Generation</h2>
+    <p>
+      Welcome to the APS College of Engineering Student Portal.
+      Access your assigned activities, explore learning courses,
+      watch video lessons and track your academic progress.
+    </p>
+  </div>
+</section>
+
+<main>
+
+  <section class="principal-section">
+    <img src="/static/images/principal.png" alt="Prof. N. Ananthachar">
+    <div>
+      <h3>Founder's Message</h3>
+      <p>
+        Welcome to APS College of Engineering.
+        Learn continuously, develop your skills and work towards
+        achieving your academic and professional goals.
+      </p>
+      <strong>Prof. N. Ananthachar</strong>
+      <p class="muted">Founder of APS Institutions</p>
+    </div>
+  </section>
+
+  <p id="msg" class="note"></p>
+
+  <h2 class="dashboard-heading">Choose Activities</h2>
+  <div class="stack" id="avail" style="margin-bottom:28px"></div>
+
+  <h2 class="dashboard-heading">My Activities</h2>
+  <div class="stack" id="list"></div>
+
+  <hr>
+
+  <section id="learningPortal">
+    <h2 class="dashboard-heading">My Learning Portal</h2>
+    <p class="muted">
+      Access the courses assigned by your teacher and complete
+      your video lessons.
+    </p>
+
+    <div id="learningCourses" class="stack">
+      <p class="loading-text">Loading your courses...</p>
+    </div>
+
+    <section id="videoSection" class="portal-hidden">
+      <hr>
+      <h2 id="selectedCourseTitle">Course Videos</h2>
+      <p id="courseProgressText" class="muted"></p>
+      <div id="courseVideos" class="stack"></div>
+
+      <div id="playerSection" class="portal-hidden">
+        <hr>
+        <h3 id="playingTitle">Video Lesson</h3>
+        <p id="playingDescription" class="muted"></p>
+
+        <video
+          id="lessonPlayer"
+          class="video-player portal-hidden"
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          playsinline
+          preload="none">
+        </video>
+
+        <div id="youtubeContainer" class="portal-hidden">
+          <div id="youtubePlayer"></div>
+        </div>
+
+        <div class="video-controls">
+          <button
+            type="button"
+            id="customPlayButton"
+            class="custom-player-button"
+            onclick="toggleLessonPlayback()">
+            Play Video
+          </button>
+
+          <label for="playbackSpeed">Playback speed:</label>
+          <select id="playbackSpeed" onchange="changePlaybackSpeed(this.value)">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+
+        <p id="videoProgressText" class="muted">
+          Your progress will be saved automatically.
+        </p>
+
+        <button type="button" onclick="closePlayer()">Close Video</button>
+      </div>
+    </section>
+  </section>
+
+  <footer class="developer-footer">
+    <h3>Project Developed By</h3>
+    <div class="developer-names">
+      <span>Shashank N</span>
+      <span>Roshan A</span>
+      <span>Joyson J</span>
+    </div>
+    <p>
+      Student Activity Tracker &amp; Learning Portal<br>
+      APS College of Engineering, Bengaluru
+    </p>
+  </footer>
+
+</main>
+
+<script src="/static/tracker.js"></script>
+
+<script>
+guard("student");
+
+$("who").textContent = localStorage.getItem("name") || "Student";
+
+let currentCourseId = null;
+let currentVideo = null;
+
+let currentVideoProgress = 0;
+let sessionWatchedSeconds = 0;
+let videoEnded = false;
+
+let lastMediaTime = null;
+let lastAllowedPosition = 0;
+let lastSaveTime = 0;
+let savingProgress = false;
+let pendingCompletionSave = false;
+
+let youtubePlayer = null;
+let youtubeReady = false;
+let youtubePoller = null;
+let youtubeApiPromise = null;
+
+let changingPosition = false;
+let selectedPlaybackSpeed = 1;
+
+let studentCoursesCache = null;
+let courseVideosCache = {};
+
+// =========================
+// STUDENT ACTIVITIES
+// =========================
+
+async function load() {
+  try {
+    const [items, avail] = await Promise.all([
+      api("/me/assignments"),
+      api("/me/available")
+    ]);
+
+    $("avail").innerHTML = avail.length
+      ? avail.map(a => `
+        <article class="act">
+          <div>
+            <h3>${esc(a.title)}</h3>
+            <div class="muted">
+              ${esc(a.type)}
+              ${a.due_date ? ", due " + esc(a.due_date) : ""}
+            </div>
+            ${a.description ? `<div>${esc(a.description)}</div>` : ""}
+          </div>
+          <div class="side">
+            <button onclick="enroll(${a.id})">Choose this</button>
+          </div>
+        </article>
+      `).join("")
+      : '<p class="muted">No new activities available right now.</p>';
+
+    $("list").innerHTML = items.length
+      ? items.map(a => `
+        <article class="act">
+          <div>
+            <h3>${esc(a.activity)}</h3>
+            <div class="muted">
+              ${esc(a.type)}
+              ${a.due_date ? ", due " + esc(a.due_date) : ""}
+              ${a.overdue ? '<span class="late">Overdue</span>' : ""}
+            </div>
+            <div style="margin-top:8px">${badge(a.status)}</div>
+          </div>
+
+          <div class="side">
+            <label>Status
+              <select onchange="setStatus(${a.id}, this.value)">
+                ${Object.entries(LABEL).map(([v,l]) =>
+                  `<option value="${v}" ${v === a.status ? "selected" : ""}>${l}</option>`
+                ).join("")}
+              </select>
+            </label>
+
+            <div>
+              ${a.certificate_url ? `
+                <a href="${esc(a.certificate_url)}" target="_blank" rel="noopener">
+                  View certificate
+                </a>
+                <span class="muted">
+                  ${a.verified
+                    ? "Verified by your teacher"
+                    : a.rejected ? "" : "Waiting for teacher verification"}
+                </span>
+                <br>
+              ` : ""}
+
+              ${a.rejected ? `
+                <div class="late">Rejected by your teacher</div>
+                <div>Reason: ${esc(a.reject_reason)}</div>
+                <div class="muted">Upload a new certificate after correcting it.</div>
+              ` : ""}
+
+              <input
+                type="file"
+                id="f${a.id}"
+                accept=".pdf,.png,.jpg,.jpeg"
+                aria-label="Certificate file">
+
+              <button class="small" onclick="upload(${a.id})">
+                Upload certificate
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("")
+      : '<p class="muted">You have not chosen any activities yet.</p>';
+
+  } catch (err) {
+    note($("msg"), err.message, true);
+  }
+}
+
+// =========================
+// ENROLL IN ACTIVITY
+// =========================
+
+async function enroll(id) {
+  try {
+    await api(`/me/enroll/${id}`, {method:"POST"});
+    note($("msg"), "Added to your activities.");
+  } catch (err) {
+    note($("msg"), err.message, true);
+  }
+  load();
+}
+
+// =========================
+// UPDATE ACTIVITY STATUS
+// =========================
+
+async function setStatus(id, status) {
+  try {
+    await api(`/assignments/${id}/status`, {
+      method:"PATCH",
+      json:{status}
+    });
+    note($("msg"), "Status updated.");
+  } catch (err) {
+    note($("msg"), err.message, true);
+  }
+  load();
+}
+
+// =========================
+// UPLOAD CERTIFICATE
+// =========================
+
+async function upload(id) {
+  const file = $("f" + id).files[0];
+
+  if (!file) {
+    return note($("msg"), "Choose a certificate file first.", true);
+  }
+
+  const fd = new FormData();
+  fd.append("file", file);
+
+  try {
+    await api(`/assignments/${id}/certificate`, {
+      method:"POST",
+      body:fd
+    });
+
+    note(
+      $("msg"),
+      "Certificate uploaded. Your teacher will verify it."
+    );
+  } catch (err) {
+    note($("msg"), err.message, true);
+  }
+
+  load();
+}
+
+// =========================
+// LOAD ENROLLED COURSES
+// =========================
+
+async function loadLearningCourses(forceRefresh = false) {
+  try {
+    if (forceRefresh || !studentCoursesCache) {
+      studentCoursesCache = await api("/learning/student-courses");
+    }
+
+    const courses = studentCoursesCache;
+
+    if (!courses.length) {
+      $("learningCourses").innerHTML =
+        '<p class="muted">No courses assigned by your teacher yet.</p>';
+      return;
+    }
+
+    $("learningCourses").innerHTML = courses.map(course => `
+      <article class="course-card">
+        <h3>${esc(course.course_name)}</h3>
+
+        <p class="muted">
+          Provider: ${esc(course.provider || "College Learning Platform")}
+        </p>
+
+        <p class="muted">
+          Course code: ${esc(course.course_code || "N/A")}
+        </p>
+
+        <p class="muted">
+          Videos: ${Number(course.total_videos || 0)}
+        </p>
+
+        <p class="muted">
+          Duration: ${Number(course.total_duration_minutes || 0)} minutes
+        </p>
+
+        ${course.description ? `<p>${esc(course.description)}</p>` : ""}
+
+        <button class="portal-button" onclick="openCourse(${course.id})">
+          Open Learning Course
+        </button>
+      </article>
+    `).join("");
+
+  } catch (err) {
+    $("learningCourses").innerHTML =
+      `<p class="late">${esc(err.message)}</p>`;
+  }
+}
+
+// =========================
+// OPEN COURSE
+// =========================
+
+async function openCourse(courseId) {
+  await closePlayer();
+
+  currentCourseId = courseId;
+
+  $("videoSection").classList.remove("portal-hidden");
+  $("playerSection").classList.add("portal-hidden");
+  $("courseVideos").innerHTML = '<p class="loading-text">Loading videos...</p>';
+
+  try {
+    const courses = studentCoursesCache ||
+      await api("/learning/student-courses");
+
+    studentCoursesCache = courses;
+
+    const selected = courses.find(
+      c => Number(c.id) === Number(courseId)
+    );
+
+    $("selectedCourseTitle").textContent =
+      selected ? selected.course_name : "Course Videos";
+
+    // Refresh video progress from the backend whenever the course opens.
+    courseVideosCache[courseId] = await api(
+      `/learning/student-courses/${courseId}/videos`
+    );
+
+    const videos = courseVideosCache[courseId];
+
+    if (!videos.length) {
+      $("courseVideos").innerHTML =
+        '<p class="muted">No videos uploaded for this course yet.</p>';
+      $("courseProgressText").textContent =
+        "No video lessons available.";
+      return;
+    }
+
+    const completed = videos.filter(v => v.is_completed).length;
+    const percentage = Math.round(completed / videos.length * 100);
+
+    $("courseProgressText").textContent =
+      `Course progress: ${completed}/${videos.length} videos completed (${percentage}%)`;
+
+    $("courseVideos").innerHTML = videos.map((v,index) => {
+      const progress = v.is_completed
+        ? 100
+        : Math.min(99, Number(v.completion_percentage || 0));
+
+      return `
+        <article class="video-card">
+          <h3>${index + 1}. ${esc(v.title)}</h3>
+
+          ${v.description
+            ? `<p class="muted">${esc(v.description)}</p>`
+            : ""}
+
+          <p class="muted">
+            Type: ${v.video_type === "external" ? "YouTube video" : "Uploaded video"}
+          </p>
+
+          <p class="muted">
+            Duration: ${Math.round(Number(v.video_duration_seconds || 0) / 60)} minutes
+          </p>
+
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${progress}%"></div>
+          </div>
+
+          <p class="${v.is_completed ? "completed-text" : "muted"}">
+            ${v.is_completed
+              ? "Completed"
+              : progress + "% completed"}
+          </p>
+
+          <button onclick="playVideo(${v.id})">
+            ${v.is_completed ? "Watch Again" : "Open Video"}
+          </button>
+        </article>
+      `;
+    }).join("");
+
+    $("videoSection").scrollIntoView({behavior:"smooth"});
+
+  } catch (err) {
+    $("courseVideos").innerHTML =
+      `<p class="late">${esc(err.message)}</p>`;
+  }
+}
+
+// =========================
+// LOAD YOUTUBE API
+// =========================
+
+function loadYoutubeApi() {
+  if (window.YT && window.YT.Player) {
+    youtubeReady = true;
+    return Promise.resolve();
+  }
+
+  if (youtubeApiPromise) return youtubeApiPromise;
+
+  youtubeApiPromise = new Promise((resolve,reject) => {
+    window.onYouTubeIframeAPIReady = function() {
+      youtubeReady = true;
+      resolve();
+    };
+
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.async = true;
+
+    script.onerror = function() {
+      youtubeApiPromise = null;
+      reject(new Error("YouTube player could not load."));
+    };
+
+    document.head.appendChild(script);
+  });
+
+  return youtubeApiPromise;
+}
+
+// =========================
+// PLAYBACK CONTROLS
+// =========================
+
+function toggleLessonPlayback() {
+  if (!currentVideo) return;
+
+  if (currentVideo.video_type === "upload") {
+    if (player.paused) {
+      player.play().catch(err => {
+        $("videoProgressText").textContent =
+          "Unable to play this video: " + err.message;
+      });
+    } else {
+      player.pause();
+    }
+    return;
+  }
+
+  if (currentVideo.video_type === "external" && youtubePlayer) {
+    const state = youtubePlayer.getPlayerState();
+
+    if (state === YT.PlayerState.PLAYING) {
+      youtubePlayer.pauseVideo();
+    } else {
+      youtubePlayer.playVideo();
+    }
+  }
+}
+
+function updatePlayButton(label) {
+  $("customPlayButton").textContent = label;
+}
+
+function changePlaybackSpeed(value) {
+  selectedPlaybackSpeed = Number(value) === 2 ? 2 : 1;
+
+  if (currentVideo && currentVideo.video_type === "upload") {
+    player.playbackRate = selectedPlaybackSpeed;
+  }
+
+  if (
+    currentVideo &&
+    currentVideo.video_type === "external" &&
+    youtubePlayer &&
+    typeof youtubePlayer.setPlaybackRate === "function"
+  ) {
+    youtubePlayer.setPlaybackRate(selectedPlaybackSpeed);
+  }
+}
+
+// =========================
+// YOUTUBE POLLING
+// =========================
+
+function stopYoutubePolling() {
+  if (youtubePoller) {
+    clearInterval(youtubePoller);
+    youtubePoller = null;
+  }
+}
+
+function startYoutubePolling() {
+  stopYoutubePolling();
+  lastMediaTime = null;
+
+  youtubePoller = setInterval(() => {
+    if (!currentVideo || !youtubePlayer) return;
+
+    try {
+      if (
+        typeof youtubePlayer.getPlayerState !== "function" ||
+        youtubePlayer.getPlayerState() !== 1
+      ) {
+        lastMediaTime = null;
+        return;
+      }
+
+      const now = youtubePlayer.getCurrentTime();
+
+      if (lastMediaTime !== null) {
+        const difference = now - lastMediaTime;
+        const maximumJump =
+          selectedPlaybackSpeed === 2 ? 3.2 : 2.2;
+
+        if (difference > 0 && difference <= maximumJump) {
+          sessionWatchedSeconds += difference;
+          lastAllowedPosition = now;
+          lastMediaTime = now;
+        } else if (difference > maximumJump) {
+          youtubePlayer.seekTo(lastAllowedPosition, true);
+          lastMediaTime = lastAllowedPosition;
+        } else if (difference < -0.5) {
+          lastMediaTime = now;
+          lastAllowedPosition = now;
+        }
+      } else {
+        lastMediaTime = now;
+        lastAllowedPosition = now;
+      }
+
+      updateProgressDisplay();
+
+      if (Date.now() - lastSaveTime >= 5000) {
+        saveVideoProgress(false);
+      }
+
+    } catch (err) {
+      console.log("YouTube progress check:", err.message);
+    }
+  }, 1000);
+}
+
+// =========================
+// UPDATE PROGRESS DISPLAY
+// =========================
+
+function updateProgressDisplay() {
+  if (!currentVideo) return;
+
+  const duration = Number(currentVideo.video_duration_seconds || 0);
+
+  const totalWatched = Math.floor(
+    currentVideoProgress + sessionWatchedSeconds
+  );
+
+  let percent = duration
+    ? Math.floor(totalWatched / duration * 100)
+    : 0;
+
+  if (!videoEnded) {
+    percent = Math.min(99, percent);
+  } else {
+    percent = 100;
+  }
+
+  $("videoProgressText").textContent =
+    `Recorded playback progress: ${percent}%`;
+}
+
+// =========================
+// OPEN VIDEO
+// =========================
+
+async function playVideo(videoId) {
+  try {
+    await closePlayer();
+
+    const videos = courseVideosCache[currentCourseId] || [];
+
+    const video = videos.find(
+      v => Number(v.id) === Number(videoId)
+    );
+
+    if (!video) {
+      throw new Error("Video not found. Please reopen the course.");
+    }
+
+    currentVideo = video;
+    currentVideoProgress = Number(video.watched_seconds || 0);
+    sessionWatchedSeconds = 0;
+    videoEnded = false;
+    lastMediaTime = null;
+
+    lastAllowedPosition =
+      Number(video.last_position_seconds || 0);
+
+    lastSaveTime = 0;
+    selectedPlaybackSpeed = 1;
+    $("playbackSpeed").value = "1";
+
+    $("playingTitle").textContent = video.title;
+    $("playingDescription").textContent = video.description || "";
+
+    $("playerSection").classList.remove("portal-hidden");
+
+    $("videoProgressText").textContent =
+      `Previously recorded: ${Math.min(99, Number(video.completion_percentage || 0))}%`;
+
+    updatePlayButton("Play Video");
+
+    if (video.video_type === "upload") {
+      if (!video.video_url) {
+        throw new Error("Uploaded video URL is missing.");
+      }
+
+      $("youtubeContainer").classList.add("portal-hidden");
+      $("lessonPlayer").classList.remove("portal-hidden");
+
+      player.pause();
+      player.src = video.video_url;
+      player.load();
+
+    } else if (video.video_type === "external") {
+      if (!video.embed_url) {
+        throw new Error("YouTube embed URL is missing.");
+      }
+
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+      player.classList.add("portal-hidden");
+
+      $("youtubeContainer").classList.remove("portal-hidden");
+
+      $("videoProgressText").textContent =
+        "Loading YouTube player...";
+
+      await loadYoutubeApi();
+      createYoutubePlayer(video);
+
+    } else {
+      throw new Error("Unsupported video type.");
+    }
+
+    $("playerSection").scrollIntoView({behavior:"smooth"});
+
+  } catch (err) {
+    note($("msg"), err.message, true);
+  }
+}
+
+// =========================
+// CREATE YOUTUBE PLAYER
+// =========================
+
+function createYoutubePlayer(video) {
+  stopYoutubePolling();
+
+  if (youtubePlayer) {
+    try {
+      youtubePlayer.destroy();
+    } catch (err) {
+      console.log(err);
+    }
+    youtubePlayer = null;
+  }
+
+  $("youtubeContainer").innerHTML =
+    '<div id="youtubePlayer"></div>';
+
+  const videoId = video.embed_url.split("/").pop();
+  const resumeAt = Number(video.last_position_seconds || 0);
+
+  youtubePlayer = new YT.Player("youtubePlayer", {
+    videoId: videoId,
+
+    playerVars: {
+      playsinline:1,
+      rel:0,
+      start:Math.floor(resumeAt),
+      controls:0,
+      disablekb:1
+    },
+
+    events: {
+      onReady:function() {
+        $("videoProgressText").textContent =
+          "YouTube lesson ready. Your progress will be saved automatically.";
+
+        youtubePlayer.setPlaybackRate(selectedPlaybackSpeed);
+        updatePlayButton("Play Video");
+      },
+
+      onStateChange:function(event) {
+        if (event.data === YT.PlayerState.PLAYING) {
+          lastMediaTime = youtubePlayer.getCurrentTime();
+          lastAllowedPosition = lastMediaTime;
+          startYoutubePolling();
+          updatePlayButton("Pause Video");
+        }
+
+        if (event.data === YT.PlayerState.PAUSED) {
+          lastMediaTime = null;
+          stopYoutubePolling();
+          saveVideoProgress(true);
+          updatePlayButton("Play Video");
+        }
+
+        if (event.data === YT.PlayerState.ENDED) {
+          videoEnded = true;
+          stopYoutubePolling();
+          updateProgressDisplay();
+          saveVideoProgress(true, true);
+          updatePlayButton("Replay Video");
+        }
+      },
+
+      onError:function() {
+        $("videoProgressText").textContent =
+          "This YouTube video cannot be played here. Check its availability and embedding permissions.";
+      }
+    }
+  });
+}
+
+// =========================
+// UPLOADED VIDEO EVENTS
+// =========================
+
+const player = $("lessonPlayer");
+
+player.addEventListener("play",function() {
+  updatePlayButton("Pause Video");
+});
+
+player.addEventListener("pause",function() {
+  updatePlayButton("Play Video");
+
+  if (currentVideo && currentVideo.video_type === "upload") {
+    saveVideoProgress(true);
+  }
+});
+
+player.addEventListener("ended",function() {
+  if (!currentVideo || currentVideo.video_type !== "upload") return;
+
+  videoEnded = true;
+  updateProgressDisplay();
+  updatePlayButton("Replay Video");
+  saveVideoProgress(true, true);
+});
+
+player.addEventListener("loadedmetadata",function() {
+  if (!currentVideo || currentVideo.video_type !== "upload") return;
+
+  const duration = Number(currentVideo.video_duration_seconds || 0);
+  if (duration <= 0) return;
+
+  const resumeAt = Number(currentVideo.last_position_seconds || 0);
+
+  if (resumeAt > 0 && resumeAt < duration) {
+    changingPosition = true;
+    player.currentTime = resumeAt;
+    lastAllowedPosition = resumeAt;
+
+    setTimeout(() => {
+      changingPosition = false;
+    },300);
+  } else {
+    lastAllowedPosition = 0;
+  }
+
+  lastMediaTime = player.currentTime;
+  player.playbackRate = selectedPlaybackSpeed;
+});
+
+player.addEventListener("playing",function() {
+  if (!currentVideo || currentVideo.video_type !== "upload") return;
+
+  lastMediaTime = player.currentTime;
+  lastAllowedPosition = player.currentTime;
+});
+
+player.addEventListener("seeking",function() {
+  if (
+    changingPosition ||
+    !currentVideo ||
+    currentVideo.video_type !== "upload"
+  ) return;
+
+  const attemptedPosition = player.currentTime;
+
+  if (attemptedPosition > lastAllowedPosition + 1) {
+    changingPosition = true;
+    player.currentTime = lastAllowedPosition;
+
+    setTimeout(() => {
+      changingPosition = false;
+    },300);
+
+    $("videoProgressText").textContent =
+      "Please watch the video in order. Forward skipping is disabled.";
+  }
+});
+
+player.addEventListener("seeked",function() {
+  if (!currentVideo || currentVideo.video_type !== "upload") return;
+
+  if (!changingPosition) {
+    lastMediaTime = player.currentTime;
+  }
+});
+
+player.addEventListener("ratechange",function() {
+  if (!currentVideo || currentVideo.video_type !== "upload") return;
+
+  const allowed = [1,2];
+
+  if (!allowed.includes(player.playbackRate)) {
+    player.playbackRate = selectedPlaybackSpeed;
+  }
+});
+
+player.addEventListener("timeupdate",function() {
+  if (
+    !currentVideo ||
+    currentVideo.video_type !== "upload" ||
+    player.paused ||
+    player.seeking ||
+    changingPosition
+  ) return;
+
+  const now = player.currentTime;
+
+  if (lastMediaTime !== null) {
+    const difference = now - lastMediaTime;
+    const maximumJump =
+      selectedPlaybackSpeed === 2 ? 3.2 : 2.2;
+
+    if (difference > 0 && difference <= maximumJump) {
+      sessionWatchedSeconds += difference;
+      lastAllowedPosition = now;
+
+    } else if (difference > maximumJump) {
+      changingPosition = true;
+      player.currentTime = lastAllowedPosition;
+
+      setTimeout(() => {
+        changingPosition = false;
+      },300);
+
+      lastMediaTime = lastAllowedPosition;
+      return;
+    }
+  }
+
+  lastMediaTime = now;
+  updateProgressDisplay();
+
+  if (Date.now() - lastSaveTime >= 5000) {
+    saveVideoProgress(false);
+  }
+});
+
+// =========================
+// SAVE VIDEO PROGRESS
+// =========================
+
+async function saveVideoProgress(showMessage = false, completed = false) {
+  if (!currentVideo) return;
+
+  if (savingProgress) {
+    if (completed) pendingCompletionSave = true;
+    return;
+  }
+
+  const duration = Number(currentVideo.video_duration_seconds || 0);
+  if (duration <= 0) return;
+
+  let position = 0;
+
+  try {
+    if (currentVideo.video_type === "upload") {
+      position = Math.floor(player.currentTime || 0);
+
+    } else if (
+      currentVideo.video_type === "external" &&
+      youtubePlayer &&
+      typeof youtubePlayer.getCurrentTime === "function"
+    ) {
+      position = Math.floor(youtubePlayer.getCurrentTime() || 0);
+    }
+  } catch (err) {
+    position = 0;
+  }
+
+  // Completion is sent only from the actual player-ended event.
+  const isActuallyCompleted = completed === true;
+
+  let watched = isActuallyCompleted
+    ? duration
+    : Math.min(
+        duration - 1,
+        Math.floor(currentVideoProgress + sessionWatchedSeconds)
+      );
+
+  position = isActuallyCompleted
+    ? duration
+    : Math.min(duration, position);
+
+  savingProgress = true;
+  lastSaveTime = Date.now();
+
+  try {
+    const result = await api(
+      `/learning/videos/${currentVideo.id}/progress`,
+      {
+        method:"POST",
+        json:{
+          watched_seconds:watched,
+          last_position_seconds:position,
+          completed:isActuallyCompleted
+        }
+      }
+    );
+
+    currentVideoProgress = Math.max(
+      currentVideoProgress,
+      Number(result.watched_seconds || 0)
+    );
+
+    const cachedVideos = courseVideosCache[currentCourseId] || [];
+    const cachedVideo = cachedVideos.find(
+      v => Number(v.id) === Number(currentVideo.id)
+    );
+
+    if (cachedVideo) {
+      cachedVideo.watched_seconds = currentVideoProgress;
+      cachedVideo.last_position_seconds = position;
+
+      if (result.is_completed) {
+        cachedVideo.is_completed = true;
+        cachedVideo.completion_percentage = 100;
+      } else if (!cachedVideo.is_completed) {
+        cachedVideo.completion_percentage = Math.min(
+          99,
+          Number(result.completion_percentage || 0)
+        );
+      }
+    }
+
+    if (result.is_completed) {
+      $("videoProgressText").textContent =
+        "Lesson completed! Your progress has been saved.";
+
+      // Refresh course cards and course completion percentage.
+      await openCourse(currentCourseId);
+    } else {
+      updateProgressDisplay();
+    }
+
+    if (showMessage) {
+      note($("msg"), result.is_completed
+        ? "Video completed! Progress saved."
+        : "Video progress saved.");
+    }
+
+  } catch (err) {
+    $("videoProgressText").textContent =
+      "Progress could not be saved: " + err.message;
+  } finally {
+    savingProgress = false;
+
+    if (pendingCompletionSave) {
+      pendingCompletionSave = false;
+      saveVideoProgress(false, true);
+    }
+  }
+}
+
+// =========================
+// CLOSE VIDEO PLAYER
+// =========================
+
+async function closePlayer() {
+  if (currentVideo) {
+    await saveVideoProgress(false);
+  }
+
+  stopYoutubePolling();
+
+  if (youtubePlayer) {
+    try {
+      youtubePlayer.destroy();
+    } catch (err) {
+      console.log(err);
+    }
+
+    youtubePlayer = null;
+  }
+
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+
+  $("lessonPlayer").classList.add("portal-hidden");
+  $("youtubeContainer").classList.add("portal-hidden");
+  $("playerSection").classList.add("portal-hidden");
+
+  currentVideo = null;
+  currentVideoProgress = 0;
+  sessionWatchedSeconds = 0;
+  videoEnded = false;
+  lastMediaTime = null;
+  lastAllowedPosition = 0;
+
+  updatePlayButton("Play Video");
+}
+
+// =========================
+// INITIAL LOAD
+// =========================
+
+load();
+loadLearningCourses();
+
+</script>
+
+</body>
+</html>

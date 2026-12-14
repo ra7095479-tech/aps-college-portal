@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create an account</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="login">
+  <h1>Create an account</h1>
+  <form id="f">
+    <input id="name" placeholder="Full name" required autofocus>
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="pw" type="password" placeholder="Password (at least 8 characters)" required>
+    <select id="role" aria-label="I am a">
+      <option value="student">I am a student</option>
+      <option value="teacher">I am a teacher</option>
+    </select>
+    <input id="batch" placeholder="Batch or class (optional)">
+    <input id="code" type="password" placeholder="Teacher code" hidden>
+    <button>Create account</button>
+    <span id="msg" class="note"></span>
+    <span class="muted">Already have an account? <a href="/static/login.html">Log in</a></span>
+  </form>
+</div>
+<script src="/static/tracker.js"></script>
+<script>
+$("role").onchange = () => {
+  const teacher = $("role").value === "teacher";
+  $("code").hidden = !teacher;
+  $("code").required = teacher;
+  $("batch").hidden = teacher;
+};
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const res = await fetch("/signup", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({name: $("name").value, email: $("email").value, password: $("pw").value,
+      role: $("role").value, batch: $("batch").value, teacher_code: $("code").value})
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return note($("msg"), typeof data.detail === "string" ? data.detail : "Check the details and try again.", true);
+  localStorage.setItem("token", data.access_token);
+  localStorage.setItem("role", data.role);
+  localStorage.setItem("name", data.name);
+  location.href = data.role === "teacher" ? "/static/teacher.html" : "/static/student.html";
+};
+</script>
+</body></html>

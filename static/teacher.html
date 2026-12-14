@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APS College | Faculty Portal</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --navy:#081a32;--navy2:#12385e;--gold:#d8ad50;
+  --bg:#f3f6fa;--white:#fff;--ink:#172b42;
+  --muted:#64748b;--line:#e1e7ef;
+}
+html,body{margin:0;min-height:100%;width:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Arial,sans-serif;
+  position:relative;min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;
+  background-image:url("/static/images/college2.jpg");
+  background-repeat:no-repeat;background-position:center;
+  background-size:520px auto;opacity:.09;
+  pointer-events:none;z-index:0;
+}
+.teacher-header{
+  width:100%;min-height:100px;padding:16px 4%;
+  background:linear-gradient(110deg,var(--navy),var(--navy2));
+  color:white;display:flex;justify-content:space-between;
+  align-items:center;gap:20px;
+  box-shadow:0 4px 18px #09213d22;position:relative;z-index:1;
+}
+.teacher-brand{display:flex;align-items:center;gap:15px;min-width:0}
+.teacher-brand img{width:65px;height:65px;object-fit:contain;flex-shrink:0}
+.teacher-brand h1{font-size:21px;margin:0;color:white}
+.teacher-brand p{margin:5px 0 0;color:#dce6f2;font-size:13px}
+.teacher-user{display:flex;align-items:center;gap:18px;flex-shrink:0}
+.teacher-user span{color:white;font-size:14px;font-weight:600}
+.teacher-user button{
+  background:var(--gold);color:var(--navy);border:0;
+  border-radius:7px;padding:11px 18px;font-weight:700;cursor:pointer;
+}
+.teacher-layout{
+  display:grid;grid-template-columns:245px minmax(0,1fr);
+  min-height:82vh;position:relative;z-index:1;
+}
+.teacher-sidebar{background:var(--navy);padding:24px 15px}
+.teacher-sidebar h3{
+  color:var(--gold);font-size:12px;letter-spacing:2px;
+  padding:0 12px;margin:0 0 20px;
+}
+.teacher-sidebar button{
+  display:block;width:100%;text-align:left;padding:14px 16px;
+  margin:0 0 7px;border:0;border-radius:8px;
+  background:transparent;color:#e7edf5;font-size:14px;cursor:pointer;
+}
+.teacher-sidebar button:hover{background:#1d3b60;color:white}
+.teacher-sidebar button.active{
+  background:var(--gold);color:var(--navy);font-weight:700;
+}
+.teacher-content{padding:30px;min-width:0;overflow:hidden}
+.teacher-panel{
+  display:none;background:white;border:1px solid var(--line);
+  border-radius:14px;padding:25px;margin-bottom:22px;
+  box-shadow:0 5px 20px #10243a0a;
+}
+.teacher-panel.active{display:block}
+.teacher-panel h2{color:var(--navy);font-size:24px;margin:0 0 12px}
+.teacher-panel h3{color:var(--navy);margin-top:0}
+.teacher-panel p{line-height:1.6}
+.stat-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;margin:22px 0;
+}
+.stat-card{
+  background:white;border:1px solid var(--line);
+  border-top:4px solid var(--gold);border-radius:12px;
+  padding:22px;box-shadow:0 5px 18px #10243a0a;
+}
+.stat-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.stat-card strong{display:block;color:var(--navy);font-size:30px}
+.teacher-card{
+  background:white;border:1px solid var(--line);
+  border-radius:12px;padding:20px;margin:16px 0;
+}
+.teacher-card h3{color:var(--navy);margin:0 0 14px}
+.teacher-card label,.course-item label{
+  display:block;color:#334155;font-size:14px;
+  font-weight:600;margin-top:8px;
+}
+.teacher-card input,.teacher-card select,.teacher-card textarea,
+.course-item select{
+  display:block;width:100%;padding:12px 13px;
+  border:1px solid #cbd5e1;border-radius:8px;
+  margin:7px 0 15px;font:inherit;color:#172b42;background:white;
+}
+.teacher-card textarea{min-height:95px;resize:vertical}
+.teacher-card input:focus,.teacher-card select:focus,
+.teacher-card textarea:focus,.course-item select:focus{
+  outline:2px solid #c49a4544;border-color:var(--gold);
+}
+.teacher-card input[type="file"]{padding:10px}
+.teacher-content button{
+  background:var(--navy2);color:white;border:0;
+  border-radius:7px;padding:11px 17px;cursor:pointer;
+  font-weight:600;margin:3px;
+}
+.teacher-content button:hover{background:var(--gold);color:var(--navy)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.danger-button{background:#b83232!important;color:white!important}
+.danger-button:hover{background:#8f2020!important;color:white!important}
+.secondary-button{background:#64748b!important;color:white!important}
+.branch-button{background:#16845b!important;color:white!important}
+.branch-button:hover{background:#116b49!important;color:white!important}
+.teacher-table-wrap{
+  width:100%;overflow-x:auto;background:white;
+  border:1px solid var(--line);border-radius:9px;margin:15px 0;
+}
+.teacher-table{width:100%;min-width:700px;border-collapse:collapse;background:white}
+.teacher-table th{
+  background:#e8eef7;color:#102a43;text-align:left;
+  padding:14px;font-size:13px;white-space:nowrap;
+}
+.teacher-table td{
+  color:#17243a;background:white;padding:13px;
+  border-bottom:1px solid var(--line);font-size:13px;
+}
+.teacher-table tbody tr:nth-child(even) td{background:#f5f7fa}
+.teacher-note{
+  background:#fff8e9;border-left:4px solid var(--gold);
+  padding:12px 14px;border-radius:6px;color:#6d5527;font-size:13px;
+}
+.teacher-note.error{color:#b91c1c;border-left-color:#b91c1c;background:#fff1f1}
+.action-link{
+  display:inline-block;background:var(--gold);color:var(--navy);
+  padding:11px 16px;border-radius:7px;text-decoration:none;
+  font-weight:700;margin:5px 0;
+}
+.course-item,.certificate-item,.analytics-item,.activity-item{
+  background:white;border:1px solid var(--line);
+  border-radius:11px;padding:18px;margin:13px 0;color:#17243a;
+}
+.course-item h3,.certificate-item h3,.analytics-item h3,
+.activity-item h3{color:var(--navy);margin-top:0}
+.certificate-item a{color:#1d5d9b;font-weight:600}
+.status-badge{
+  display:inline-block;padding:5px 10px;border-radius:20px;
+  background:#edf3f8;color:var(--navy);font-size:12px;margin-left:6px;
+}
+.status-badge.completed{background:#dcfce7;color:#166534}
+.status-badge.rejected{background:#fee2e2;color:#991b1b}
+.progress-track{
+  width:100%;height:11px;background:#e2e8f0;
+  border-radius:20px;overflow:hidden;margin:10px 0;
+}
+.progress-fill{
+  height:100%;background:#16a34a;border-radius:20px;
+  transition:width .3s;
+}
+.teacher-footer{
+  background:var(--navy);color:#cbd5e1;text-align:center;
+  padding:22px;font-size:13px;position:relative;z-index:1;
+}
+.teacher-footer strong{color:var(--gold)}
+.activity-filter-grid{
+  display:grid;grid-template-columns:2fr 1fr;
+  gap:14px;margin:15px 0 20px;
+}
+.activity-filter-grid input,.activity-filter-grid select{
+  width:100%;padding:13px;border:1px solid #cbd5e1;
+  border-radius:8px;font:inherit;background:white;
+}
+.activity-filter-grid input:focus,.activity-filter-grid select:focus{
+  outline:2px solid #c49a4544;border-color:var(--gold);
+}
+.activity-branch{
+  display:inline-block;padding:5px 10px;margin:3px;
+  border-radius:20px;background:#e8eef7;color:#12385e;font-size:12px;
+}
+.activity-actions{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);
+  margin-top:18px;padding-top:15px;
+}
+.add-activity-bottom{background:#16845b!important;color:white!important}
+.add-activity-bottom:hover{background:#116b49!important;color:white!important}
+.analytics-filter-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;align-items:end;
+}
+.analytics-filter-grid label{
+  display:block;font-size:14px;font-weight:600;color:#334155;
+}
+.analytics-filter-grid input,.analytics-filter-grid select{
+  width:100%;padding:12px;border:1px solid #cbd5e1;
+  border-radius:8px;margin:7px 0 12px;font:inherit;background:white;
+}
+.analytics-actions{display:flex;gap:8px;flex-wrap:wrap}
+.analytics-actions button{margin:3px}
+.analytics-item .progress-label{
+  display:flex;justify-content:space-between;gap:10px;
+  font-size:13px;font-weight:600;
+}
+.analytics-empty{
+  padding:18px;background:#f8fafc;border-radius:9px;color:#64748b;
+}
+.analytics-refresh-note{color:#64748b;font-size:12px;margin-top:12px}
+@media(max-width:950px){
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .teacher-layout{grid-template-columns:1fr}
+  .teacher-sidebar{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:12px}
+  .teacher-sidebar h3{display:none}
+  .teacher-sidebar button{width:auto;min-width:max-content;margin:0;padding:12px 15px}
+  .analytics-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .teacher-header{padding:14px;align-items:flex-start;flex-wrap:wrap}
+  .teacher-brand img{width:52px;height:52px}
+  .teacher-brand h1{font-size:17px}
+  .teacher-user{width:100%;justify-content:space-between}
+  .teacher-content{padding:13px}
+  .teacher-panel{padding:17px}
+  .teacher-panel h2{font-size:21px}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat-card{padding:14px}
+  .stat-card strong{font-size:24px}
+  .activity-filter-grid,.analytics-filter-grid{grid-template-columns:1fr}
+}
+@media(max-width:360px){.stat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header class="teacher-header">
+  <div class="teacher-brand">
+    <img src="/static/images/logo.png" alt="APS College">
+    <div>
+      <h1>APS College of Engineering</h1>
+      <p>Faculty Management Portal</p>
+    </div>
+  </div>
+  <div class="teacher-user">
+    <span id="who">Faculty</span>
+    <button type="button" onclick="logout()">Log out</button>
+  </div>
+</header>
+
+<div class="teacher-layout">
+<aside class="teacher-sidebar">
+  <h3>FACULTY MENU</h3>
+  <button class="active" type="button" onclick="showPanel('overview',this)">Overview</button>
+  <button type="button" onclick="showPanel('students',this)">Students</button>
+  <button type="button" onclick="showPanel('activities',this)">Activities</button>
+  <button type="button" onclick="showPanel('certificates',this)">Certificates</button>
+  <button type="button" onclick="showPanel('analytics',this)">Learning Analytics</button>
+  <button type="button" onclick="showPanel('courses',this)">Create Courses</button>
+  <button type="button" onclick="showPanel('videos',this)">Upload Videos</button>
+</aside>
+
+<main class="teacher-content">
+
+<section id="overview" class="teacher-panel active">
+  <h2>Faculty Overview</h2>
+  <p class="teacher-note">Manage students, activities and learning progress.</p>
+  <div class="stat-grid">
+    <div class="stat-card"><p>Total Students</p><strong id="totalStudents">—</strong></div>
+    <div class="stat-card"><p>Total Activities</p><strong id="totalActivities">—</strong></div>
+    <div class="stat-card"><p>Pending Certificates</p><strong id="pendingCertificates">—</strong></div>
+    <div class="stat-card"><p>Total Courses</p><strong id="totalCourses">—</strong></div>
+  </div>
+  <div class="teacher-card">
+    <h3>Welcome to the Faculty Portal</h3>
+    <p>Use the sidebar to manage students, create activities, review certificates and assign learning courses.</p>
+    <a class="action-link" href="/static/import.html">Import Students</a>
+  </div>
+</section>
+
+<section id="students" class="teacher-panel">
+  <h2>Student Management</h2>
+  <p class="teacher-note">Add, import, search and manage student records.</p>
+  <div class="teacher-card">
+    <h3>Add a Student</h3>
+    <form id="addStudentForm">
+      <label for="studentName">Full name</label>
+      <input id="studentName" required placeholder="Student name">
+      <label for="studentEmail">Email</label>
+      <input id="studentEmail" type="email" required placeholder="Student email">
+      <label for="studentPassword">Temporary password</label>
+      <input id="studentPassword" type="password" required placeholder="Temporary password">
+      <label for="studentBranch">Branch</label>
+      <input id="studentBranch" placeholder="Example: Cyber Security">
+      <button type="submit">Add Student</button>
+      <p id="studentMsg" class="teacher-note"></p>
+    </form>
+  </div>
+  <div class="teacher-card">
+    <h3>Import Students</h3>
+    <p>Import your student records using the existing import page.</p>
+    <a class="action-link" href="/static/import.html">Open Student Import</a>
+  </div>
+  <div class="teacher-card">
+    <h3>All Students</h3>
+    <input id="studentSearch" type="search" placeholder="Search by name, USN, email or branch">
+    <div class="teacher-table-wrap">
+      <table class="teacher-table">
+        <thead><tr><th>Name</th><th>USN</th><th>Email</th><th>Branch</th><th>Assigned Course</th><th>Action</th></tr></thead>
+        <tbody id="studentsTable"><tr><td colspan="6">Loading students...</td></tr></tbody>
+      </table>
+    </div>
+    <button type="button" class="danger-button" id="removeAllStudents">Remove All Students</button>
+    <p id="removeMsg" class="teacher-note"></p>
+  </div>
+</section>
+
+<section id="activities" class="teacher-panel">
+  <h2>Activity Management</h2>
+  <div class="teacher-card" id="createActivityCard">
+    <h3>Create Activity</h3>
+    <form id="activityForm">
+      <label for="activityTitle">Activity title</label>
+      <input id="activityTitle" required placeholder="Enter activity title">
+      <label for="activityType">Activity type</label>
+      <select id="activityType" required>
+        <option value="course">Course</option>
+        <option value="certification">Certification</option>
+        <option value="assignment">Assignment</option>
+        <option value="quiz">Quiz</option>
+      </select>
+      <label for="activityDescription">Description</label>
+      <textarea id="activityDescription"></textarea>
+      <label for="activityDue">Due date</label>
+      <input id="activityDue" type="date">
+      <button type="submit">Create Activity</button>
+      <p id="activityMsg" class="teacher-note"></p>
+    </form>
+  </div>
+  <div class="teacher-card">
+    <h3>Assign Activity</h3>
+    <form id="assignForm">
+      <label for="assignActivity">Select activity</label>
+      <select id="assignActivity" required></select>
+      <label for="assignMode">Assign to</label>
+      <select id="assignMode">
+        <option value="all">All students</option>
+        <option value="batch">One branch</option>
+        <option value="pick">Selected students</option>
+      </select>
+      <label for="assignBranch">Branch name (for branch assignment)</label>
+      <input id="assignBranch" placeholder="Example: Cyber Security">
+      <label for="assignStudents">Choose students (for selected assignment)</label>
+      <select id="assignStudents" multiple size="5"></select>
+      <p class="teacher-note">Hold Ctrl to select multiple students.</p>
+      <button type="submit">Assign Activity</button>
+      <p id="assignMsg" class="teacher-note"></p>
+    </form>
+  </div>
+  <div class="teacher-card">
+    <h3>Existing Activities</h3>
+    <div class="activity-filter-grid">
+      <input id="activitySearch" type="search" placeholder="Search activity by name, type or description">
+      <select id="activityBranchFilter"><option value="">All branches</option></select>
+    </div>
+    <div id="activitiesList">Loading activities...</div>
+    <div class="activity-actions">
+      <span class="teacher-note">You can search, filter, add or remove activities.</span>
+      <button type="button" class="add-activity-bottom" onclick="goToAddActivity()">+ Add Activity</button>
+    </div>
+  </div>
+</section>
+
+<section id="certificates" class="teacher-panel">
+  <h2>Certificate Verification</h2>
+  <p class="teacher-note">Review certificates submitted by students.</p>
+  <div id="certificateList">Loading certificates...</div>
+</section>
+
+<section id="analytics" class="teacher-panel">
+  <h2>Learning Analytics</h2>
+  <p class="teacher-note">View student learning progress and filter by course, branch or student.</p>
+  <div class="teacher-card">
+    <div class="analytics-filter-grid">
+      <div>
+        <label for="analyticsCourse">Filter by course</label>
+        <select id="analyticsCourse"><option value="">All courses</option></select>
+      </div>
+      <div>
+        <label for="analyticsBranch">Filter by branch</label>
+        <select id="analyticsBranch"><option value="">All branches</option></select>
+      </div>
+      <div>
+        <label for="analyticsStudent">Search student</label>
+        <input id="analyticsStudent" type="search" placeholder="Student name or email">
+      </div>
+    </div>
+    <div class="analytics-actions">
+      <button type="button" onclick="loadAnalytics()">Apply Filters</button>
+      <button type="button" class="secondary-button" onclick="resetAnalyticsFilters()">Clear Filters</button>
+    </div>
+    <p class="analytics-refresh-note" id="analyticsRefreshStatus">Automatic refresh is active when this page is open.</p>
+  </div>
+  <div id="analyticsResults"><p class="analytics-empty">Select filters or view all learning progress.</p></div>
+</section>
+
+<section id="courses" class="teacher-panel">
+  <h2>Course Management</h2>
+  <div class="teacher-card">
+    <h3>Create Learning Course</h3>
+    <form id="courseForm">
+      <label for="courseName">Course name</label>
+      <input id="courseName" required placeholder="Example: Python Programming">
+      <label for="courseCode">Course code</label>
+      <input id="courseCode" placeholder="Example: PY101">
+      <label for="courseProvider">Provider</label>
+      <input id="courseProvider" placeholder="Example: NPTEL, Coursera">
+      <label for="courseDescription">Description</label>
+      <textarea id="courseDescription"></textarea>
+      <button type="submit">Create Course</button>
+      <p id="courseMsg" class="teacher-note"></p>
+    </form>
+  </div>
+  <div class="teacher-card">
+    <h3>Available Courses</h3>
+    <div id="coursesList">Loading courses...</div>
+  </div>
+</section>
+
+<section id="videos" class="teacher-panel">
+  <h2>Video Management</h2>
+  <div class="teacher-card">
+    <h3>Add Video to Course</h3>
+    <form id="videoForm">
+      <label for="videoCourse">Select course</label>
+      <select id="videoCourse" required><option value="">Choose course</option></select>
+
+      <label for="videoTitle">Video title</label>
+      <input id="videoTitle" required>
+
+      <label for="videoDescription">Description</label>
+      <textarea id="videoDescription"></textarea>
+
+      <label for="videoOrder">Lesson number</label>
+      <input id="videoOrder" type="number" min="1" value="1">
+
+      <label for="videoDuration">Video Duration (MM:SS or HH:MM:SS)</label>
+      <input
+        id="videoDuration"
+        type="text"
+        placeholder="Example: 18:25"
+        value="10:00"
+        required
+      >
+      <p class="teacher-note">Enter the duration shown on the video. Example: 18:25 means 18 minutes and 25 seconds.</p>
+
+      <label for="videoType">Video source</label>
+      <select id="videoType">
+        <option value="upload">Upload video file</option>
+        <option value="external">YouTube link</option>
+      </select>
+
+      <div id="uploadSource">
+        <label for="videoFile">Video file</label>
+        <input id="videoFile" type="file" accept=".mp4,.webm,.mov,video/*">
+      </div>
+
+      <div id="externalSource" hidden>
+        <label for="videoUrl">YouTube URL</label>
+        <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+      </div>
+
+      <button type="submit" id="videoSubmit">Add Video</button>
+      <p id="videoMsg" class="teacher-note"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="teacher-footer">
+  APS College of Engineering · <strong>Faculty Portal</strong>
+</footer>
+
+<script src="/static/tracker.js"></script>
+<script>
+guard("teacher");
+
+$("who").textContent = localStorage.getItem("name") || "Faculty";
+
+let students = [];
+let activities = [];
+let learningCourses = [];
+let learningRows = [];
+
+let analyticsRefreshTimer = null;
+let analyticsLoading = false;
+
+function showPanel(panelId, button) {
+  document.querySelectorAll(".teacher-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.id === panelId);
+  });
+
+  document.querySelectorAll(".teacher-sidebar button").forEach(item => {
+    item.classList.toggle("active", item === button);
+  });
+
+  if (analyticsRefreshTimer) {
+    clearInterval(analyticsRefreshTimer);
+    analyticsRefreshTimer = null;
+  }
+
+  if (["overview","students","activities"].includes(panelId)) {
+    refresh().catch(showError);
+  }
+
+  if (["courses","videos"].includes(panelId)) {
+    loadCourses().catch(showError);
+  }
+
+  if (panelId === "certificates") {
+    loadCertificates().catch(showError);
+  }
+
+  if (panelId === "analytics") {
+    loadCourses()
+      .then(() => loadAnalytics())
+      .catch(showError);
+
+    analyticsRefreshTimer = setInterval(() => {
+      if (document.getElementById("analytics").classList.contains("active")) {
+        loadAnalytics();
+      }
+    }, 10000);
+  }
+}
+
+function showError(error) {
+  console.error(error);
+}
+
+function safeText(value) {
+  return esc(value ?? "");
+}
+
+async function loadBase() {
+  const results = await Promise.all([
+    api("/students"),
+    api("/activities")
+  ]);
+
+  students = Array.isArray(results[0]) ? results[0] : [];
+  activities = Array.isArray(results[1]) ? results[1] : [];
+
+  $("totalStudents").textContent = students.length;
+  $("totalActivities").textContent = activities.length;
+
+  renderStudents();
+  renderActivities();
+
+  $("assignActivity").innerHTML = activities.map(a =>
+    `<option value="${a.id}">${safeText(a.title)}</option>`
+  ).join("");
+
+  $("assignStudents").innerHTML = students.map(s =>
+    `<option value="${s.id}">${safeText(s.name)} (${safeText(s.batch || "No branch")})</option>`
+  ).join("");
+}
+
+async function loadAssignedCourses() {
+  try {
+    const rows = await api("/learning/teacher-progress");
+    learningRows = Array.isArray(rows) ? rows : [];
+  } catch (error) {
+    console.warn("Learning progress could not be loaded:", error.message);
+    learningRows = [];
+  }
+}
+
+function getStudentCourses(student) {
+  const name = String(student.name || "").trim().toLowerCase();
+  const matching = learningRows.filter(row =>
+    String(row.student || "").trim().toLowerCase() === name
+  );
+  const names = [...new Set(matching.map(row => row.course).filter(Boolean))];
+  return names.length ? names.join(", ") : "No course assigned";
+}
+
+function renderStudents() {
+  const query = ($("studentSearch").value || "").trim().toLowerCase();
+
+  const filtered = students.filter(student => {
+    const content = [
+      student.name,student.usn,student.email,student.batch
+    ].join(" ").toLowerCase();
+    return content.includes(query);
+  });
+
+  $("studentsTable").innerHTML = filtered.length
+    ? filtered.map(student => `
+      <tr>
+        <td>${safeText(student.name)}</td>
+        <td>${safeText(student.usn || "-")}</td>
+        <td>${safeText(student.email)}</td>
+        <td>${safeText(student.batch || "-")}</td>
+        <td>${safeText(getStudentCourses(student))}</td>
+        <td>
+          <button type="button" class="danger-button"
+            onclick="removeStudent(${Number(student.id)})">Remove</button>
+        </td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="6">No students found.</td></tr>`;
+}
+
+function renderActivities() {
+  const search = ($("activitySearch").value || "").trim().toLowerCase();
+  const selectedBranch = $("activityBranchFilter").value || "";
+
+  const branches = [...new Set(
+    students.map(student => String(student.batch || "").trim()).filter(Boolean)
+  )].sort();
+
+  const branchFilter = $("activityBranchFilter");
+  const previousBranch = selectedBranch;
+
+  branchFilter.innerHTML = '<option value="">All branches</option>' +
+    branches.map(branch =>
+      `<option value="${safeText(branch)}">${safeText(branch)}</option>`
+    ).join("");
+
+  if (branches.includes(previousBranch)) branchFilter.value = previousBranch;
+
+  const filtered = activities.filter(activity => {
+    const content = [
+      activity.title,activity.type,activity.description
+    ].join(" ").toLowerCase();
+
+    const matchesSearch = content.includes(search);
+    const assignedBranches = Array.isArray(activity.branches) ? activity.branches : [];
+    const matchesBranch = !selectedBranch || assignedBranches.includes(selectedBranch);
+
+    return matchesSearch && matchesBranch;
+  });
+
+  $("activitiesList").innerHTML = filtered.length
+    ? filtered.map(activity => {
+        const assignedBranches = Array.isArray(activity.branches) ? activity.branches : [];
+        const branchHTML = assignedBranches.length
+          ? assignedBranches.map(branch =>
+              `<span class="activity-branch">${safeText(branch)}</span>`
+            ).join("")
+          : '<span class="activity-branch">Not assigned yet</span>';
+
+        return `
+          <div class="activity-item">
+            <h3>${safeText(activity.title)}</h3>
+            <p><b>Type:</b> ${safeText(activity.type)}</p>
+            <p>${safeText(activity.description || "")}</p>
+            <p><b>Due:</b> ${safeText(activity.due_date || "No due date")}</p>
+            <p><b>Assigned branches:</b></p>
+            <div>${branchHTML}</div>
+            <button type="button" class="danger-button"
+              onclick="deleteActivity(${Number(activity.id)})">Remove Activity</button>
+          </div>
+        `;
+      }).join("")
+    : "<p>No matching activities found.</p>";
+}
+
+$("activitySearch").addEventListener("input", renderActivities);
+$("activityBranchFilter").addEventListener("change", renderActivities);
+
+function goToAddActivity() {
+  $("activityForm").scrollIntoView({behavior:"smooth",block:"center"});
+  $("activityTitle").focus();
+}
+
+async function loadDash() {
+  const summary = await api("/dashboard/summary");
+  $("totalStudents").textContent = summary.students ?? students.length;
+  $("totalActivities").textContent = activities.length;
+  $("pendingCertificates").textContent = summary.pending_certificates ?? "—";
+  $("totalCourses").textContent = learningCourses.length;
+}
+
+async function refresh() {
+  await loadBase();
+  await loadAssignedCourses();
+  renderStudents();
+  renderActivities();
+  await loadDash();
+}
+
+$("studentSearch").addEventListener("input", renderStudents);
+
+// ADD STUDENT
+$("addStudentForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  try {
+    await api("/students", {
+      method:"POST",
+      json:{
+        name:$("studentName").value.trim(),
+        email:$("studentEmail").value.trim(),
+        password:$("studentPassword").value,
+        batch:$("studentBranch").value.trim() || null
+      }
+    });
+    note($("studentMsg"),"Student added successfully.");
+    $("addStudentForm").reset();
+    await refresh();
+  } catch (error) {
+    note($("studentMsg"),error.message,true);
+  }
+});
+
+// REMOVE ONE STUDENT
+async function removeStudent(id) {
+  if (!confirm("Remove this student and their progress?")) return;
+  try {
+    await api(`/students/${id}`,{method:"DELETE"});
+    await refresh();
+    alert("Student removed successfully.");
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+// REMOVE ALL STUDENTS
+$("removeAllStudents").addEventListener("click",async () => {
+  if (!confirm("This will permanently remove all student accounts and their progress. Continue?")) return;
+  const confirmation = prompt('Type DELETE to confirm:');
+  if (confirmation !== "DELETE") {
+    note($("removeMsg"),"Removal cancelled.",true);
+    return;
+  }
+  try {
+    await api("/students?confirm=DELETE",{method:"DELETE"});
+    note($("removeMsg"),"All students have been removed.");
+    await refresh();
+  } catch (error) {
+    note($("removeMsg"),error.message,true);
+  }
+});
+
+// CREATE ACTIVITY
+$("activityForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  try {
+    await api("/activities",{
+      method:"POST",
+      json:{
+        title:$("activityTitle").value.trim(),
+        type:$("activityType").value,
+        description:$("activityDescription").value.trim() || null,
+        due_date:$("activityDue").value || null
+      }
+    });
+    note($("activityMsg"),"Activity created successfully.");
+    $("activityForm").reset();
+    await refresh();
+  } catch (error) {
+    note($("activityMsg"),error.message,true);
+  }
+});
+
+// REMOVE ACTIVITY
+async function deleteActivity(activityId) {
+  const activity = activities.find(item => Number(item.id) === Number(activityId));
+  if (!activity) {
+    alert("Activity not found.");
+    return;
+  }
+  const confirmed = confirm(
+    `Delete "${activity.title}"?\n\nThis will also remove its student assignment records.`
+  );
+  if (!confirmed) return;
+  try {
+    await api(`/activities/${activityId}`,{method:"DELETE"});
+    await refresh();
+    alert("Activity deleted successfully.");
+  } catch (error) {
+    alert("Could not delete activity: " + error.message);
+  }
+}
+
+// ASSIGN ACTIVITY
+$("assignForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  const mode = $("assignMode").value;
+  const selectedIds = Array.from($("assignStudents").selectedOptions)
+    .map(option => Number(option.value));
+
+  if (!$("assignActivity").value) {
+    note($("assignMsg"),"Create or select an activity first.",true);
+    return;
+  }
+  if (mode === "batch" && !$("assignBranch").value.trim()) {
+    note($("assignMsg"),"Enter a branch name.",true);
+    return;
+  }
+  if (mode === "pick" && selectedIds.length === 0) {
+    note($("assignMsg"),"Select at least one student.",true);
+    return;
+  }
+  try {
+    const result = await api(
+      `/activities/${$("assignActivity").value}/assign`,
+      {
+        method:"POST",
+        json:{
+          all_students:mode === "all",
+          batch:mode === "batch" ? $("assignBranch").value.trim() : null,
+          student_ids:mode === "pick" ? selectedIds : []
+        }
+      }
+    );
+    note($("assignMsg"),`Activity assigned successfully. New assignments: ${result.assigned ?? 0}`);
+    await refresh();
+  } catch (error) {
+    note($("assignMsg"),error.message,true);
+  }
+});
+
+// CERTIFICATES
+async function loadCertificates() {
+  try {
+    const assignments = await api("/assignments");
+    const certificates = assignments.filter(item => item.certificate_url);
+    $("certificateList").innerHTML = certificates.length
+      ? certificates.map(item => `
+        <div class="certificate-item">
+          <h3>${safeText(item.student)}</h3>
+          <p>${safeText(item.activity)}</p>
+          <a href="${safeText(item.certificate_url)}" target="_blank" rel="noopener noreferrer">View Certificate</a>
+          ${
+            item.verified
+              ? '<span class="status-badge completed">Verified</span>'
+              : item.rejected
+                ? `<span class="status-badge rejected">Rejected</span><p>${safeText(item.reject_reason || "")}</p>`
+                : `<p>
+                    <button type="button" onclick="verify(${Number(item.id)})">Verify</button>
+                    <button type="button" class="danger-button" onclick="reject(${Number(item.id)})">Reject</button>
+                   </p>`
+          }
+        </div>
+      `).join("")
+      : "<p>No certificates submitted yet.</p>";
+  } catch (error) {
+    $("certificateList").textContent = error.message;
+  }
+}
+
+async function verify(id) {
+  try {
+    await api(`/assignments/${id}/verify`,{method:"PATCH"});
+    await loadCertificates();
+    alert("Certificate verified.");
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function reject(id) {
+  const reason = prompt("Enter the reason for rejecting this certificate:");
+  if (reason === null) return;
+  if (reason.trim().length < 3) {
+    alert("Please enter a reason.");
+    return;
+  }
+  try {
+    await api(`/assignments/${id}/reject`,{
+      method:"PATCH",json:{reason:reason.trim()}
+    });
+    await loadCertificates();
+    alert("Certificate rejected.");
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+// COURSES
+async function loadCourses() {
+  try {
+    learningCourses = await api("/learning/courses");
+    if (!Array.isArray(learningCourses)) learningCourses = [];
+
+    const allStudents = await api("/students");
+    const branches = [...new Set(
+      allStudents.map(student => String(student.batch || "").trim()).filter(Boolean)
+    )].sort();
+
+    $("totalCourses").textContent = learningCourses.length;
+
+    const options = learningCourses.map(course =>
+      `<option value="${course.id}">${safeText(course.course_name)}</option>`
+    ).join("");
+
+    const oldCourse = $("analyticsCourse").value;
+    $("videoCourse").innerHTML = '<option value="">Choose course</option>' + options;
+    $("analyticsCourse").innerHTML = '<option value="">All courses</option>' + options;
+
+    if (learningCourses.some(course => String(course.id) === oldCourse)) {
+      $("analyticsCourse").value = oldCourse;
+    }
+
+    const oldBranch = $("analyticsBranch").value;
+    $("analyticsBranch").innerHTML =
+      '<option value="">All branches</option>' +
+      branches.map(branch =>
+        `<option value="${safeText(branch)}">${safeText(branch)}</option>`
+      ).join("");
+
+    if (branches.includes(oldBranch)) $("analyticsBranch").value = oldBranch;
+
+    $("coursesList").innerHTML = learningCourses.length
+      ? learningCourses.map(course => `
+        <div class="course-item">
+          <h3>${safeText(course.course_name)}</h3>
+          <p>Code: ${safeText(course.course_code || "-")}</p>
+          <p>Provider: ${safeText(course.provider || "-")}</p>
+          <p>${safeText(course.description || "")}</p>
+          <label for="courseBranch-${Number(course.id)}">Select Branch</label>
+          <select id="courseBranch-${Number(course.id)}">
+            <option value="">Choose a branch</option>
+            ${branches.map(branch => `
+              <option value="${safeText(branch)}">${safeText(branch)}</option>
+            `).join("")}
+          </select>
+          <button type="button" class="branch-button"
+            onclick="enrollCourseSelectedBranch(${Number(course.id)})">Enroll Selected Branch</button>
+          <button type="button"
+            onclick="enrollCourseAllBranches(${Number(course.id)})">Enroll All Branches</button>
+          <button type="button" class="danger-button"
+            onclick="deleteCourse(${Number(course.id)})">Delete Course</button>
+        </div>
+      `).join("")
+      : "<p>No courses created yet.</p>";
+
+  } catch (error) {
+    $("coursesList").textContent = error.message;
+  }
+}
+
+// ENROLL SELECTED BRANCH
+async function enrollCourseSelectedBranch(courseId) {
+  const select = document.getElementById(`courseBranch-${courseId}`);
+  const branch = select.value;
+  if (!branch) {
+    alert("Please select a branch first.");
+    return;
+  }
+  if (!confirm(`Assign this course to ${branch} students?`)) return;
+  try {
+    const result = await api(
+      `/learning/courses/${courseId}/enroll-branch?branch=${encodeURIComponent(branch)}`,
+      {method:"POST"}
+    );
+    alert(result.message || `Course assigned to ${branch} successfully.`);
+    await loadAssignedCourses();
+    renderStudents();
+  } catch (error) {
+    alert("Enrollment failed: " + error.message);
+  }
+}
+
+// ENROLL ALL BRANCHES
+async function enrollCourseAllBranches(courseId) {
+  if (!confirm("Enroll students from all branches in this course?")) return;
+  try {
+    const allStudents = await api("/students");
+    const branches = [...new Set(
+      allStudents.map(student => String(student.batch || "").trim()).filter(Boolean)
+    )];
+    if (branches.length === 0) {
+      alert("No student branches found.");
+      return;
+    }
+    let successful = 0;
+    let failed = 0;
+    for (const branch of branches) {
+      try {
+        await api(
+          `/learning/courses/${courseId}/enroll-branch?branch=${encodeURIComponent(branch)}`,
+          {method:"POST"}
+        );
+        successful++;
+      } catch (error) {
+        failed++;
+        console.error("Enrollment failed for " + branch,error);
+      }
+    }
+    alert(`Enrollment finished!\nSuccessful branches: ${successful}\nFailed branches: ${failed}`);
+    await loadAssignedCourses();
+    renderStudents();
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+}
+
+// CREATE COURSE
+$("courseForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  try {
+    await api("/learning/courses",{
+      method:"POST",
+      json:{
+        course_name:$("courseName").value.trim(),
+        course_code:$("courseCode").value.trim() || null,
+        provider:$("courseProvider").value.trim() || null,
+        description:$("courseDescription").value.trim() || null
+      }
+    });
+    note($("courseMsg"),"Course created successfully.");
+    $("courseForm").reset();
+    await loadCourses();
+  } catch (error) {
+    note($("courseMsg"),error.message,true);
+  }
+});
+
+// DELETE COURSE
+async function deleteCourse(courseId) {
+  const course = learningCourses.find(item => String(item.id) === String(courseId));
+  if (!course) return;
+  if (!confirm(`Delete "${course.course_name}" and its associated learning data?`)) return;
+  try {
+    await api(`/learning/courses/${courseId}`,{method:"DELETE"});
+    await loadCourses();
+    await loadAssignedCourses();
+    renderStudents();
+    alert("Course deleted.");
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+// VIDEO SOURCE SELECTOR
+function toggleVideoSource() {
+  const type = $("videoType").value;
+  $("uploadSource").hidden = type !== "upload";
+  $("externalSource").hidden = type !== "external";
+  $("videoFile").required = type === "upload";
+  $("videoUrl").required = type === "external";
+}
+$("videoType").addEventListener("change",toggleVideoSource);
+toggleVideoSource();
+
+// CONVERT TEACHER TIME INPUT TO SECONDS
+function convertDurationToSeconds(value) {
+  const parts = value.trim().split(":");
+
+  if (
+    parts.length !== 2 &&
+    parts.length !== 3
+  ) {
+    return null;
+  }
+
+  if (!parts.every(part => /^\d+$/.test(part))) {
+    return null;
+  }
+
+  const numbers = parts.map(Number);
+
+  if (parts.length === 2) {
+    const [minutes, seconds] = numbers;
+
+    if (seconds >= 60) return null;
+
+    return minutes * 60 + seconds;
+  }
+
+  const [hours, minutes, seconds] = numbers;
+
+  if (minutes >= 60 || seconds >= 60) return null;
+
+  return hours * 3600 + minutes * 60 + seconds;
+}
+
+// ADD VIDEO
+$("videoForm").addEventListener("submit",async event => {
+  event.preventDefault();
+
+  const courseId = $("videoCourse").value;
+  const type = $("videoType").value;
+
+  if (!courseId) {
+    note($("videoMsg"),"Select a course first.",true);
+    return;
+  }
+
+  // Automatically convert MM:SS or HH:MM:SS into seconds.
+  const durationSeconds = convertDurationToSeconds(
+    $("videoDuration").value
+  );
+
+  if (!durationSeconds || durationSeconds <= 0) {
+    note(
+      $("videoMsg"),
+      "Enter a valid duration. Example: 18:25 or 1:05:00.",
+      true
+    );
+    $("videoDuration").focus();
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("title",$("videoTitle").value.trim());
+  formData.append("description",$("videoDescription").value.trim());
+  formData.append("video_type",type);
+  formData.append("video_order",$("videoOrder").value);
+
+  // Backend receives seconds automatically.
+  formData.append("duration_seconds",durationSeconds);
+
+  if (type === "upload") {
+    const file = $("videoFile").files[0];
+
+    if (!file) {
+      note($("videoMsg"),"Select a video file.",true);
+      return;
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!["mp4","webm","mov"].includes(extension)) {
+      note($("videoMsg"),"Only MP4, WEBM and MOV files are supported.",true);
+      return;
+    }
+
+    formData.append("file",file);
+
+  } else {
+    const url = $("videoUrl").value.trim();
+
+    if (!url) {
+      note($("videoMsg"),"Enter a YouTube URL.",true);
+      return;
+    }
+
+    formData.append("external_url",url);
+  }
+
+  try {
+    $("videoSubmit").disabled = true;
+    note($("videoMsg"),"Adding video...");
+
+    const result = await api(`/learning/courses/${courseId}/videos`,{
+      method:"POST",
+      body:formData
+    });
+
+    note($("videoMsg"),result.message || "Video added successfully.");
+
+    $("videoForm").reset();
+    toggleVideoSource();
+
+    await loadCourses();
+
+  } catch (error) {
+    note($("videoMsg"),error.message,true);
+
+  } finally {
+    $("videoSubmit").disabled = false;
+  }
+});
+
+// LEARNING ANALYTICS
+async function loadAnalytics() {
+  if (analyticsLoading) return;
+
+  analyticsLoading = true;
+
+  try {
+    const rows = await api("/learning/teacher-progress");
+    learningRows = Array.isArray(rows) ? rows : [];
+
+    const selectedCourse = $("analyticsCourse").value;
+    const selectedBranch = $("analyticsBranch").value.trim().toLowerCase();
+    const studentSearch = $("analyticsStudent").value.trim().toLowerCase();
+
+    const filtered = learningRows.filter(item => {
+      const matchesCourse = !selectedCourse ||
+        String(item.course_id) === String(selectedCourse);
+
+      const branch = String(item.branch || "").trim().toLowerCase();
+      const matchesBranch = !selectedBranch || branch === selectedBranch;
+
+      const studentText = [
+        item.student || "",
+        item.email || ""
+      ].join(" ").toLowerCase();
+
+      const matchesStudent = !studentSearch ||
+        studentText.includes(studentSearch);
+
+      return matchesCourse && matchesBranch && matchesStudent;
+    });
+
+    $("analyticsResults").innerHTML = filtered.length
+      ? filtered.map(item => {
+          const progress = Math.max(
+            0,Math.min(100,Number(item.overall_progress || 0))
+          );
+
+          const dailyProgress = Math.max(
+            0,Math.min(100,Number(item.daily_progress || 0))
+          );
+
+          return `
+            <div class="analytics-item">
+              <h3>${safeText(item.student || "Student")}</h3>
+              <p><b>Email:</b> ${safeText(item.email || "-")}</p>
+              <p><b>Branch:</b> ${safeText(item.branch || "-")}</p>
+              <p><b>Course:</b> ${safeText(item.course || "-")}</p>
+
+              <p>
+                <b>Videos completed:</b>
+                ${Number(item.videos_completed || 0)} /
+                ${Number(item.total_videos || 0)}
+              </p>
+
+              <p>
+                <b>Time watched:</b>
+                ${Number(item.minutes_spent || 0)} minutes
+              </p>
+
+              <div class="progress-label">
+                <span>Overall progress</span>
+                <span>${progress}%</span>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${progress}%"></div>
+              </div>
+
+              <div class="progress-label">
+                <span>Daily progress</span>
+                <span>${dailyProgress}%</span>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${dailyProgress}%"></div>
+              </div>
+
+              <p>
+                <b>Status:</b>
+                ${safeText(item.status || item.submission_status || "In progress")}
+              </p>
+            </div>
+          `;
+        }).join("")
+      : '<p class="analytics-empty">No learning progress matches these filters.</p>';
+
+    $("analyticsRefreshStatus").textContent =
+      "Last updated: " + new Date().toLocaleTimeString() +
+      " · Automatic refresh every 10 seconds.";
+
+  } catch (error) {
+    $("analyticsResults").textContent =
+      "Unable to refresh progress: " + error.message;
+
+  } finally {
+    analyticsLoading = false;
+  }
+}
+
+function resetAnalyticsFilters() {
+  $("analyticsCourse").value = "";
+  $("analyticsBranch").value = "";
+  $("analyticsStudent").value = "";
+  loadAnalytics();
+}
+
+$("analyticsCourse").addEventListener("change",loadAnalytics);
+$("analyticsBranch").addEventListener("change",loadAnalytics);
+
+let analyticsSearchDelay = null;
+
+$("analyticsStudent").addEventListener("input",function() {
+  clearTimeout(analyticsSearchDelay);
+  analyticsSearchDelay = setTimeout(loadAnalytics,300);
+});
+
+// INITIAL LOADING
+refresh().catch(error => {
+  console.error("Dashboard loading error:",error);
+  alert("Dashboard loading error: " + error.message);
+});
+
+loadCourses().catch(showError);
+</script>
+
+</body>
+</html>
