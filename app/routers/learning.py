@@ -796,7 +796,7 @@ def update_video_progress(
 
     today_video_records = db.query(VideoProgress).filter(
         VideoProgress.student_course_id == enrollment.id,
-        func.date(VideoProgress.last_watched_at) == today.isoformat(),
+        func.date(VideoProgress.last_watched_at) == today,
         VideoProgress.watched_seconds > 0
     ).all()
 
